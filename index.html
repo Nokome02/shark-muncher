@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shark Muncher - Official Game</title>
   <meta name="description" content="Play Shark Muncher online! Eat fish, avoid dangers and reach 1,000 points!">
+
   <style>
     body {
       margin: 0;
@@ -14,7 +15,9 @@
       font-family: Arial, sans-serif;
       text-align: center;
     }
+
     h1 { font-size: 42px; }
+
     .instructions {
       max-width: 750px;
       margin: 20px auto;
@@ -24,6 +27,7 @@
       text-align: left;
       line-height: 1.7;
     }
+
     iframe {
       width: 100%;
       max-width: 1000px;
@@ -32,10 +36,26 @@
       border-radius: 12px;
       background: white;
     }
+
+    button {
+      padding: 12px 25px;
+      margin: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      background: #168bd2;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0870b5;
+    }
   </style>
 </head>
-<body>
 
+<body>
   <h1>🦈 Shark Muncher</h1>
   <p>Welcome to the official Shark Muncher game!</p>
 
@@ -45,15 +65,26 @@
       <li>Eat the fish.</li>
       <li>Avoid the starfish and the octopus.</li>
       <li>Press <b>Space</b> to create a circle that can eat the starfish.</li>
-      <li>Press <b>V</b> to move faster (not forever).</li>
-      <li>Press <b>0</b> to disappear for 5 seconds and gain half a life.</li>
+      <li>Press <b>V</b> (with the English keyboard) to move faster (not forever).</li>
+      <li>Press <b>0</b> to disappear for 3 seconds and gain half a life.</li>
       <li>Reach <b>1,000 points</b> to win!</li>
       <li>When approaching 100, 200, etc. points, stay away from the right side so the octopus doesn't eat you.</li>
     </ul>
   </div>
 
   <h2>Play Now!</h2>
-  <iframe src="game.html" title="Shark Muncher Game" allowfullscreen></iframe>
+
+  <button onclick="restartGame()">Restart</button>
+
+  <br>
+
+  <iframe id="gameFrame" src="game.html" title="Shark Muncher Game" allowfullscreen></iframe>
+
+  <script>
+    function restartGame() {
+      document.getElementById("gameFrame").src = "game.html";
+    }
+  </script>
 
 </body>
 </html>
